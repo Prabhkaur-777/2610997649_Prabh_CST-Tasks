@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>World Map Explorer</title>
+</head>
+<body>
+
+    <h1>World Map Explorer</h1>
+    <p>Click on a country to learn more about it.</p>
+
+    <img src="worldmap.jpg"
+         alt="Clickable World Map"
+         width="800"
+         usemap="#worldmap">
+
+    <map name="worldmap">
+
+        <area shape="circle"
+              coords="450,300,40"
+              href="india.html"
+              alt="India"
+              target="_blank">
+
+        <area shape="rect"
+              coords="100,100,220,200"
+              href="usa.html"
+              alt="United States"
+              target="_blank">
+
+        <area shape="poly"
+              coords="620,420,700,400,750,450,720,520,650,500"
+              href="australia.html"
+              alt="Australia"
+              target="_blank">
+
+        <area shape="default"
+              href="japan.html"
+              alt="Other map region"
+              target="_blank">
+
+    </map>
+
+</body>
+</html>
