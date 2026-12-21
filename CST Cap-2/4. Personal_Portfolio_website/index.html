@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prabhpreet Kaur | Portfolio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #20345F;
+        }
+
+        /* Navigation */
+        header {
+            background: #20345F;
+            color: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            font-size: 23px;
+            font-weight: bold;
+        }
+
+        nav {
+            display: flex;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #9DA3AA;
+        }
+
+        /* Home Section */
+        .home {
+            min-height: 430px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 50px 20px;
+            background: white;
+        }
+
+        .home h1 {
+            font-size: 42px;
+            margin-bottom: 15px;
+        }
+
+        .home h2 {
+            color: #5B94B6;
+            margin-bottom: 15px;
+        }
+
+        .home p {
+            max-width: 600px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 13px 25px;
+            background: #20345F;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5B94B6;
+        }
+
+        /* Common Section */
+        section:not(.home) {
+            padding: 55px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+
+        /* About */
+        .about {
+            background: #eaf0f5;
+            text-align: center;
+        }
+
+        .about p {
+            max-width: 750px;
+            margin: auto;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        /* Services */
+        .service-list {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .service-card {
+            flex: 1 1 200px;
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 12px;
+            border: 1px solid #9DA3AA;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: #eaf0f5;
+        }
+
+        .service-card h3 {
+            margin-bottom: 12px;
+            color: #5B94B6;
+        }
+
+        .service-card p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* My Work */
+        .work {
+            background: #eaf0f5;
+        }
+
+        .project-list {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .project-card {
+            flex: 1 1 250px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-7px);
+        }
+
+        .project-card img {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+        }
+
+        .project-card div {
+            padding: 20px;
+        }
+
+        .project-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            color: #666;
+            line-height: 1.5;
+        }
+
+        /* Testimonials */
+        .testimonial-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .testimonial {
+            flex: 1 1 250px;
+            background: white;
+            padding: 25px;
+            border-left: 5px solid #5B94B6;
+            border-radius: 8px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        /* Contact */
+        .contact {
+            background: #eaf0f5;
+        }
+
+        form {
+            max-width: 550px;
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        input,
+        textarea {
+            padding: 14px;
+            border: 1px solid #9DA3AA;
+            border-radius: 6px;
+            font-size: 15px;
+        }
+
+        textarea {
+            height: 120px;
+            resize: vertical;
+        }
+
+        form button {
+            padding: 14px;
+            background: #20345F;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        form button:hover {
+            background: #5B94B6;
+        }
+
+        /* Footer */
+        footer {
+            background: #20345F;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        footer a {
+            color: #9DA3AA;
+            text-decoration: none;
+            margin: 10px;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+            }
+
+            .home h1 {
+                font-size: 30px;
+            }
+
+            nav {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">PRABHPREET KAUR</div>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#work">My Work</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
+
+    <section class="home" id="home">
+        <h1>Hello, I'm Prabhpreet Kaur</h1>
+        <h2>Creative Web Designer & Developer</h2>
+
+        <p>
+            Welcome to my personal portfolio!
+            I create beautiful, modern and responsive
+            websites using HTML and CSS.
+        </p>
+
+        <a href="#work" class="btn">Explore My Work</a>
+    </section>
+
+    <section class="about" id="about">
+        <h2 class="section-title">About Me</h2>
+
+        <p>
+            I am Prabhpreet Kaur, a passionate student
+            interested in web development, technology
+            and creative designing. I enjoy learning
+            new skills and creating attractive websites.
+            My goal is to become a skilled web developer
+            and build meaningful digital experiences.
+        </p>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">My Services</h2>
+
+        <div class="service-list">
+
+            <div class="service-card">
+                <h3>Web Development</h3>
+                <p>Creating responsive and user-friendly websites.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Graphic Designing</h3>
+                <p>Designing creative graphics and digital content.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>UI/UX Designing</h3>
+                <p>Designing attractive and easy-to-use interfaces.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="work" id="work">
+        <h2 class="section-title">My Recent Projects</h2>
+
+        <div class="project-list">
+
+            <div class="project-card">
+                <img src="shopingwebsite.jpg" alt="Shopping Website">
+
+                <div>
+                    <h3>Shopping Website</h3>
+                    <p>An online shopping webpage with product cards and categories.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="web_development.jpeg" alt="Web Development">
+
+                <div>
+                    <h3>Web Development</h3>
+                    <p>A modern website designed using HTML and CSS.</p>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <img src="graphicdesign.jpeg" alt="Graphic Design">
+
+                <div>
+                    <h3>Graphic Design</h3>
+                    <p>A creative digital design project with a clean layout.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <h2 class="section-title">Client Testimonials</h2>
+
+        <div class="testimonial-list">
+
+            <div class="testimonial">
+                <p>
+                    "Excellent creativity and a clean
+                    website design. Really impressive work!"
+                </p>
+                <br>
+                <strong>— Aisha Sharma</strong>
+            </div>
+
+            <div class="testimonial">
+                <p>
+                    "Very professional design with
+                    great attention to detail."
+                </p>
+                <br>
+                <strong>— Simran Kaur</strong>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Me</h2>
+
+        <form onsubmit="event.preventDefault(); alert('Thank you for contacting me!'); this.reset();">
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <input type="text" placeholder="Subject" required>
+
+            <textarea placeholder="Write your message here..." required></textarea>
+
+            <button type="submit">Send Message</button>
+
+        </form>
+    </section>
+
+    <footer>
+        <h3>PRABHPREET KAUR</h3>
+
+        <p>Creating Ideas Into Digital Experiences</p>
+
+        <br>
+
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#work">My Work</a>
+        <a href="#contact">Contact</a>
+
+        <br><br>
+
+        <p>©️ 2026 Prabhpreet Kaur. All Rights Reserved.</p>
+    </footer>
+
+</body>
+
+</html>

@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prabhpreet Kaur - Student Records</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #20345F;
+        }
+
+        header {
+            background: #20345F;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            border-bottom: 5px solid #9DA3AA;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 25px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        th {
+            background: #5B94B6;
+            color: white;
+        }
+
+        th,
+        td {
+            padding: 14px;
+            text-align: center;
+            border: 1px solid #9DA3AA;
+        }
+
+        tr:nth-child(even) {
+            background: #eaf0f5;
+        }
+
+        .results {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            border-left: 5px solid #5B94B6;
+        }
+
+        .results h3 {
+            margin-bottom: 15px;
+        }
+
+        .results p {
+            padding: 8px;
+            font-size: 16px;
+        }
+
+        button {
+            display: block;
+            margin: 25px auto;
+            padding: 13px 25px;
+            background: #20345F;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #5B94B6;
+        }
+
+        footer {
+            background: #20345F;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 40px;
+        }
+
+        @media(max-width:600px) {
+            .container {
+                padding: 12px;
+                overflow-x: auto;
+            }
+
+            table {
+                min-width: 550px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>PRABHPREET KAUR</h1>
+        <p>University Student Record Management System</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Student Records</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Student ID</th>
+                    <th>Name</th>
+                    <th>Marks</th>
+                    <th>Attendance %</th>
+                </tr>
+            </thead>
+
+            <tbody id="studentTable"></tbody>
+        </table>
+
+        <button onclick="showResults()">
+            Display Student Results
+        </button>
+
+        <div class="results">
+            <h3>Management Results</h3>
+
+            <div id="output">
+                Click the button to display results.
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <h3>PRABHPREET KAUR</h3>
+        <p>©️ 2026 All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        const students = [
+            {
+                studentID: 1,
+                name: "Aman",
+                marks: 85,
+                attendance: 92
+            },
+            {
+                studentID: 2,
+                name: "Simran",
+                marks: 72,
+                attendance: 88
+            },
+            {
+                studentID: 3,
+                name: "Rahul",
+                marks: 55,
+                attendance: 75
+            },
+            {
+                studentID: 4,
+                name: "Priya",
+                marks: 90,
+                attendance: 95
+            },
+            {
+                studentID: 5,
+                name: "Karan",
+                marks: 65,
+                attendance: 80
+            }
+        ];
+
+        const table = document.getElementById("studentTable");
+
+        students.forEach(function (student) {
+
+            table.innerHTML += `
+        <tr>
+            <td>${student.studentID}</td>
+            <td>${student.name}</td>
+            <td>${student.marks}</td>
+            <td>${student.attendance}%</td>
+        </tr>
+    `;
+
+        });
+
+        const searchedStudent = students.find(
+            student => student.studentID === 3
+        );
+
+        const studentNames = students.map(
+            student => student.name
+        );
+
+        const passedStudents = students.filter(
+            student => student.marks >= 60
+        );
+
+        console.log("Student Names and Marks:");
+
+        students.forEach(function (student) {
+            console.log(
+                student.name + " - " + student.marks
+            );
+        });
+
+        const totalMarks = students.reduce(
+            (total, student) => total + student.marks,
+            0
+        );
+
+        const averageMarks = students.reduce(
+            (total, student) => total + student.marks,
+            0
+        ) / students.length;
+
+        console.log("Searched Student:", searchedStudent);
+
+        console.log("All Student Names:", studentNames);
+
+        console.log("Students Scoring 60 or More:", passedStudents);
+
+        console.log("Total Marks:", totalMarks);
+
+        console.log("Average Marks:", averageMarks.toFixed(2));
+
+        function showResults() {
+
+            document.getElementById("output").innerHTML = `
+        <p><b>Student with ID 3:</b>
+        ${searchedStudent.name}</p>
+
+        <p><b>All Student Names:</b>
+        ${studentNames.join(", ")}</p>
+
+        <p><b>Students Scoring 60 or More:</b>
+        ${passedStudents.map(s => s.name).join(", ")}</p>
+
+        <p><b>Total Marks:</b> ${totalMarks}</p>
+
+        <p><b>Average Marks:</b>
+        ${averageMarks.toFixed(2)}</p>
+    `;
+
+        }
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Online Food Ordering and Billing System</title>
+</head>
+
+<body>
+
+    <h1>Online Food Ordering and Billing System</h1>
+    <p>Open the page and follow the pop-up instructions.</p>
+
+    <script>
+
+
+        let foodItems = [
+            { id: 101, name: "Pizza", price: 250, available: true },
+            { id: 102, name: "Burger", price: 120, available: true },
+            { id: 103, name: "Pasta", price: 180, available: true },
+            { id: 104, name: "Sandwich", price: 100, available: false },
+            { id: 105, name: "Momos", price: 150, available: true }
+        ];
+
+        let a = 100;
+        let b = "Pizza";
+        let c = true;
+        let d = null;
+        let e;
+        let f = { name: "Aman" };
+        let g = [10, 20, 30];
+
+        console.log(typeof a, typeof b, typeof c);
+        console.log(d, e, f, g);
+
+        let customerName = prompt("Enter your name:");
+        let quantity = Number(prompt("Enter quantity:"));
+
+        let isRegistered = confirm("Are you a registered member?");
+
+
+        let itemId = Number(prompt("Enter Food Item ID (101-105):"));
+
+        let selectedItem = foodItems.find(item => item.id === itemId);
+
+        if (selectedItem && selectedItem.available && quantity > 0 && Number.isInteger(quantity)) {
+
+
+            let availableNames = foodItems
+                .filter(item => item.available)
+                .map(item => item.name);
+
+            console.log("Available Items:", availableNames);
+
+
+            let below200 = foodItems.filter(item => item.price < 200);
+
+            console.log("Items below Rs.200:", below200);
+
+            foodItems.forEach(item => {
+                if (item.available) {
+                    console.log(item.name, item.price);
+                }
+            });
+
+            let menuTotal = foodItems.reduce((total, item) => total + item.price, 0);
+
+            console.log("Total Menu Value:", menuTotal);
+
+            let totalAmount = selectedItem.price * quantity;
+            totalAmount += 0;
+
+            let eligible = totalAmount >= 500;
+
+            console.log("Registered:", isRegistered);
+            console.log("Eligible:", eligible);
+
+            let discount = isRegistered && totalAmount >= 500
+                ? 15
+                : !isRegistered && totalAmount >= 500
+                    ? 5
+                    : 0;
+
+            let discountAmount = totalAmount * discount / 100;
+
+            let finalAmount = totalAmount - discountAmount;
+
+            alert(
+                "BILL SUMMARY" +
+                "\nCustomer: " + customerName +
+                "\nFood: " + selectedItem.name +
+                "\nQuantity: " + quantity +
+                "\nPrice: Rs." + selectedItem.price +
+                "\nTotal: Rs." + totalAmount +
+                "\nDiscount: " + discount + "%" +
+                "\nDiscount Amount: Rs." + discountAmount +
+                "\nFinal Amount: Rs." + finalAmount
+            );
+
+        } else {
+            alert("Invalid item ID, unavailable item, or invalid quantity!");
+        }
+
+        console.log("Food Ordering and Billing System Completed");
+
+    </script>
+
+</body>
+
+</html>

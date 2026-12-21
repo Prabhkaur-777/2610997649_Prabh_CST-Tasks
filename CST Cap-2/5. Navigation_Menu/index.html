@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prabhpreet Kaur - College Navigation</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+        }
+
+        /* Navigation Bar */
+        .navbar {
+            background: #20345F;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 4px solid #9DA3AA;
+        }
+
+        /* College Logo */
+        .logo {
+            color: white;
+            font-size: 23px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        /* Navigation Links */
+        .nav-links {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-size: 16px;
+            padding: 10px 12px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        /* Hover Effects */
+        .nav-links a:hover {
+            background: #5B94B6;
+            color: white;
+        }
+
+        /* Welcome Section */
+        .home {
+            text-align: center;
+            padding: 100px 20px;
+            background: white;
+        }
+
+        .home h1 {
+            color: #20345F;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .home p {
+            color: #666;
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .home button {
+            margin-top: 25px;
+            background: #20345F;
+            color: white;
+            padding: 13px 25px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .home button:hover {
+            background: #5B94B6;
+        }
+
+        /* Information Sections */
+        .content {
+            padding: 40px 8%;
+            text-align: center;
+        }
+
+        .content h2 {
+            color: #20345F;
+            margin-bottom: 15px;
+        }
+
+        .content p {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            background: #20345F;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* Responsive Layout */
+        @media (max-width: 768px) {
+
+            .navbar {
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .nav-links {
+                flex-direction: row;
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .nav-links a {
+                font-size: 14px;
+                padding: 8px;
+            }
+
+            .home h1 {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            PRABHPREET KAUR
+        </div>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#departments">Departments</a>
+            <a href="#admissions">Admissions</a>
+            <a href="#contact">Contact</a>
+        </nav>
+
+    </header>
+
+    <section class="home" id="home">
+
+        <h1>Welcome to Our College</h1>
+
+        <p>
+            Learn, Explore and Build Your Future.
+            Discover quality education and exciting opportunities.
+        </p>
+
+        <button onclick="location.href='#about'">
+            Explore More
+        </button>
+
+    </section>
+
+    <section class="content" id="about">
+
+        <h2>About Us</h2>
+
+        <p>
+            Our college provides quality education,
+            practical knowledge and opportunities
+            for students to achieve their goals.
+        </p>
+
+    </section>
+
+    <section class="content" id="departments">
+
+        <h2>Our Departments</h2>
+
+        <p>
+            Computer Science | Management |
+            Commerce | Arts | Science
+        </p>
+
+    </section>
+
+    <section class="content" id="admissions">
+
+        <h2>Admissions</h2>
+
+        <p>
+            Explore our courses and take the first
+            step towards a successful future.
+        </p>
+
+    </section>
+
+    <section class="content" id="contact">
+
+        <h2>Contact Us</h2>
+
+        <p>
+            For admission and other enquiries,
+            visit our college office.
+        </p>
+
+    </section>
+
+    <footer>
+
+        <h3>PRABHPREET KAUR</h3>
+
+        <p>©️ 2026 All Rights Reserved.</p>
+
+    </footer>
+
+</body>
+
+</html>

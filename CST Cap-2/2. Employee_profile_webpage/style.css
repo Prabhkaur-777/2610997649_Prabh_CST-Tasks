@@ -1,0 +1,49 @@
+/* Main employee heading */
+h1 {
+    font-family: Arial;
+    font-size: 30px;
+    color: darkblue;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* Employee designation */
+.designation {
+    font-size: 20px;
+    font-style: italic;
+    letter-spacing: 2px;
+}
+
+/* Professional introduction */
+.intro {
+    font-family: Georgia;
+    font-size: 16px;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* Email underline */
+a {
+    text-decoration: underline;
+}
+
+/* Employee profile section */
+.profile {
+    border: 2px solid black;
+    margin: 20px;
+    padding: 25px;
+}
+
+/* Employee details section */
+.details {
+    border: 1px dashed gray;
+    padding: 15px;
+    margin: 20px 0;
+}
+
+/* Department heading */
+.department {
+    text-align: center;
+    text-transform: capitalize;
+    color: darkgreen;
+}

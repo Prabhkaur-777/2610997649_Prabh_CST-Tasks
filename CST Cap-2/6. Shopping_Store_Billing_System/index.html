@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Prabhpreet Store - Billing System</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #20345F;
+        }
+
+        /* Header */
+        header {
+            background: #20345F;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-bottom: 5px solid #9DA3AA;
+        }
+
+        header h1 {
+            margin-bottom: 8px;
+        }
+
+        /* Billing Container */
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .container h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #20345F;
+        }
+
+        /* Form */
+        label {
+            display: block;
+            margin: 15px 0 8px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #9DA3AA;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 25px;
+            background: #20345F;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5B94B6;
+        }
+
+        /* Footer */
+        footer {
+            background: #20345F;
+            color: white;
+            text-align: center;
+            padding: 22px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>PRABHPREET STORE</h1>
+        <p>Shopping Store Billing System</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Customer Billing</h2>
+
+        <label>Customer Name</label>
+        <input type="text" id="name" placeholder="Enter customer name">
+
+        <label>Purchase Amount (₹)</label>
+        <input type="number" id="amount" placeholder="Enter purchase amount" min="0">
+
+        <button onclick="calculateBill()">
+            Generate Final Bill
+        </button>
+
+    </div>
+
+    <footer>
+        <h3>PRABHPREET KAUR</h3>
+        <p>©️ 2026 Prabhpreet Store. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+
+        let customerName = "";
+        let purchaseAmount = 0;
+        let membershipStatus = false;
+        let discountAmount = 0;
+        let finalPayableAmount = 0;
+
+        let numberValue = 100;
+        let stringValue = "Shopping Store";
+        let booleanValue = true;
+        let nullValue = null;
+        let undefinedValue;
+        let objectValue = {
+            storeName: "Prabhpreet Store"
+        };
+        let arrayValue = ["Electronics", "Clothing", "Books"];
+
+        function calculateBill() {
+
+            customerName = document.getElementById("name").value.trim();
+
+            purchaseAmount = Number(
+                document.getElementById("amount").value
+            );
+
+            if (customerName === "" ||
+                document.getElementById("amount").value === "" ||
+                !Number.isFinite(purchaseAmount) ||
+                purchaseAmount < 0) {
+
+                alert("Please enter valid customer details and purchase amount.");
+                return;
+            }
+
+            membershipStatus = confirm(
+                "Is the customer a Premium Member?"
+            );
+
+            let discountRate = 0;
+
+
+            let eligiblePurchase = purchaseAmount >= 2000;
+
+            let eligibleForDiscount =
+                membershipStatus && eligiblePurchase;
+
+            discountRate = eligiblePurchase
+                ? (membershipStatus ? 0.20 : 0.10)
+                : 0;
+
+            discountAmount = purchaseAmount * discountRate;
+
+            finalPayableAmount = purchaseAmount;
+
+            finalPayableAmount -= discountAmount;
+
+            let membershipText = membershipStatus
+                ? "Premium Member"
+                : "Regular Member";
+
+            let summary =
+                "PRABHPREET STORE - BILL SUMMARY\n\n" +
+                "Customer Name: " + customerName + "\n" +
+                "Purchase Amount: ₹" + purchaseAmount.toFixed(2) + "\n" +
+                "Membership: " + membershipText + "\n" +
+                "Discount Received: ₹" + discountAmount.toFixed(2) + "\n" +
+                "Final Payable Amount: ₹" +
+                finalPayableAmount.toFixed(2);
+
+            alert(summary);
+
+        }
+
+    </script>
+
+</body>
+
+</html>
